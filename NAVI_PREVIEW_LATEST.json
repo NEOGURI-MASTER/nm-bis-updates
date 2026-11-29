@@ -1,11 +1,11 @@
 {
   "schema": 1,
   "packageName": "kr.co.nugurimotors.nmbis.navpreview",
-  "versionCode": 1000189,
+  "versionCode": 1000190,
   "versionName": "6.7.46-NAVI-PREVIEW",
-  "releaseNotes": "NM-BIS NAVI PREVIEW #1000189 — 15차\n\n방송·승객 화면: 정류장 이름의 반각·전각 괄호 설명을 공통 규칙으로 정리합니다. 건너편·맞은편 예외를 없애고, 괄호를 포함한 발음 사전 항목은 먼저 적용해 개별 예외를 지정할 수 있습니다. 기사 화면·자료·운행 기록의 원래 이름은 유지합니다.\n퇴근 방송: 노선 맨 앞의 연속 사업장 정류장은 자동 접근·도착·다음 정류장 방송에서 제외합니다. 첫 하차 정류장 뒤에 나오는 사업장은 계속 방송하고, 앞쪽 사업장 판정이 불명확하면 전체 방송합니다. 수동 현재방송, 정류장 순번, 도착 판정과 길안내 경로는 유지합니다.\n운행 화면: 사업장 방송 제외 표시와 제외 장소 수를 안내합니다. 도착 확인 없이 시작의 확인 문구가 실제 승차홈·정류장 출발지에 맞게 표시됩니다.\n방송 발음: PARK, VIEW, TOWN, CITY, MALL, HILL, ONE, NEW, THE 등 단어 발음을 보강합니다. 방송 발음 확인 화면에서 괄호 처리 안내와 변환 결과를 볼 수 있습니다.\n기존 카카오 기본 키, 출근 사업장 방송 보호, 자동 자료 적용, 내비 화면 복귀, BIS 안내방송 우선·NAVI 무음 동작을 유지합니다.",
-  "apkUrl": "https://raw.githubusercontent.com/NEOGURI-MASTER/nm-bis-updates/navi-preview/NM_BIS_NAVI_PREVIEW_LOGIN_6419cea1f130.apk",
-  "sha256": "6419cea1f130e5ab1e2da8d1eb4399f0444d8167954111103e64d29861d753df",
-  "sizeBytes": 85610351,
+  "releaseNotes": "NAVI PREVIEW 16차\n정차 중 도착 표시 유지(최대 3분), 승차홈 없는 퇴근 노선 안내, SDK 도로 사건 돌발 표시 및 원본 기록, 출근·퇴근 방송 제외 정류장 수동 방송 차단. 출근 탑승 정류장 방송 제외는 항상 적용합니다.",
+  "apkUrl": "https://raw.githubusercontent.com/NEOGURI-MASTER/nm-bis-updates/navi-preview/NM_BIS_NAVI_PREVIEW_LOGIN_5c99deca1957.apk",
+  "sha256": "5c99deca1957184391b6823d6fdd843503e3dde8af9d46bf092f1d7c84c3b320",
+  "sizeBytes": 85626735,
   "minSdk": 26
 }
