@@ -1,11 +1,11 @@
 {
   "schema": 1,
   "packageName": "kr.co.nugurimotors.nmbis.navpreview",
-  "versionCode": 1000190,
+  "versionCode": 1000191,
   "versionName": "6.7.46-NAVI-PREVIEW",
-  "releaseNotes": "NAVI PREVIEW 16차\n정차 중 도착 표시 유지(최대 3분), 승차홈 없는 퇴근 노선 안내, SDK 도로 사건 돌발 표시 및 원본 기록, 출근·퇴근 방송 제외 정류장 수동 방송 차단. 출근 탑승 정류장 방송 제외는 항상 적용합니다.",
-  "apkUrl": "https://raw.githubusercontent.com/NEOGURI-MASTER/nm-bis-updates/navi-preview/NM_BIS_NAVI_PREVIEW_LOGIN_5c99deca1957.apk",
-  "sha256": "5c99deca1957184391b6823d6fdd843503e3dde8af9d46bf092f1d7c84c3b320",
+  "releaseNotes": "NAVI PREVIEW 17차\n정류장 방송 좌표와 NAVI 경로 탐색 좌표를 분리하고 수지성복동 대상 구간에 NAVI 전용 경로 좌표 보정을 적용합니다. 기존 정류장 순서와 방송 판정은 유지합니다. 실제 Kakao 안내는 현장에서 추가 확인이 필요합니다.",
+  "apkUrl": "https://raw.githubusercontent.com/NEOGURI-MASTER/nm-bis-updates/navi-preview/NM_BIS_NAVI_PREVIEW_LOGIN_8365a527cff6.apk",
+  "sha256": "8365a527cff634e3ef01d8110670bcc53b241285a20ae319709825e4d8e61e5b",
   "sizeBytes": 85626735,
   "minSdk": 26
 }
