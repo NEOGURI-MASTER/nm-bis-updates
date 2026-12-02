@@ -1,11 +1,11 @@
 {
   "schema": 1,
   "packageName": "kr.co.nugurimotors.nmbis.navpreview",
-  "versionCode": 1000193,
+  "versionCode": 1000194,
   "versionName": "6.7.46-NAVI-PREVIEW",
-  "releaseNotes": "NMBIS 2 19차\n한국어 TTS 엔진 검색과 오프라인 음성 후보 선택을 보완하고, 초기화 시간 초과 및 늦게 도착한 응답으로 방송 상태가 꼬이는 문제를 수정합니다. 기존 로그인·차량 설정과 안내음·말소리 연속 재생 선택을 유지하며 방송 진단에 빌드·기종 정보를 추가합니다. 합성 시험 통과와 해당 차량의 실제 청취 결과는 구분합니다. 업데이트 후 정차 상태의 테스트 방송으로 연속 재생과 실제 출력을 확인해 주세요.",
-  "apkUrl": "https://raw.githubusercontent.com/NEOGURI-MASTER/nm-bis-updates/navi-preview/NM_BIS_NAVI_PREVIEW_LOGIN_251560b69dbe.apk",
-  "sha256": "251560b69dbe90c9659883024577741b6c38c81e3f4281e45e54a0bbdc18f150",
-  "sizeBytes": 86601640,
+  "releaseNotes": "NMBIS 2 #1000194\n현재 안내 중인 경로의 진행 위치를 확인해 지나온 구간과 남은 구간을 구분합니다.\n경로 좌표·거리·경유 순서의 일관성을 검사하고, 재탐색·구간 교체 시 이전 진행 상태를 배제합니다.\n현장 보정 자료에서 새로 저장한 경로 오류 진단 CSV를 선택한 노선별로 공유할 수 있습니다.\n탕정면/백석동의 실제 우회 도로 연결은 현장 확인이 필요하며, 정류장 좌표를 임의 변경하지 않았습니다.",
+  "apkUrl": "https://raw.githubusercontent.com/NEOGURI-MASTER/nm-bis-updates/navi-preview/NM_BIS_NAVI_PREVIEW_LOGIN_a18a24471f3d.apk",
+  "sha256": "a18a24471f3df0ce54c3d64b5f51c6fe6922b67db9ac8ca815c6e6a4907fc3d3",
+  "sizeBytes": 86634408,
   "minSdk": 26
 }
