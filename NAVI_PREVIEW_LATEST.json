@@ -1,11 +1,11 @@
 {
   "schema": 1,
   "packageName": "kr.co.nugurimotors.nmbis.navpreview",
-  "versionCode": 1000191,
+  "versionCode": 1000192,
   "versionName": "6.7.46-NAVI-PREVIEW",
-  "releaseNotes": "NAVI PREVIEW 17차\n정류장 방송 좌표와 NAVI 경로 탐색 좌표를 분리하고 수지성복동 대상 구간에 NAVI 전용 경로 좌표 보정을 적용합니다. 기존 정류장 순서와 방송 판정은 유지합니다. 실제 Kakao 안내는 현장에서 추가 확인이 필요합니다.",
-  "apkUrl": "https://raw.githubusercontent.com/NEOGURI-MASTER/nm-bis-updates/navi-preview/NM_BIS_NAVI_PREVIEW_LOGIN_8365a527cff6.apk",
-  "sha256": "8365a527cff634e3ef01d8110670bcc53b241285a20ae319709825e4d8e61e5b",
-  "sizeBytes": 85626735,
+  "releaseNotes": "NMBIS 2 18차\n앱 표시 이름을 NMBIS 2로 바꾸고 선택한 마스코트 아이콘을 적용합니다. 기존 NAVI PREVIEW 앱에 업데이트 설치하며 로그인·기기 등록과 설정을 유지합니다. 앞선 수지성복동 경로 보정과 정류장 방송 기능을 포함합니다. 실제 Kakao 안내는 현장에서 추가 확인이 필요합니다.",
+  "apkUrl": "https://raw.githubusercontent.com/NEOGURI-MASTER/nm-bis-updates/navi-preview/NM_BIS_NAVI_PREVIEW_LOGIN_065ae6df82d2.apk",
+  "sha256": "065ae6df82d2a0327dff38b202d95125714e5c09d23568775a25790e36fb14fe",
+  "sizeBytes": 86585256,
   "minSdk": 26
 }
