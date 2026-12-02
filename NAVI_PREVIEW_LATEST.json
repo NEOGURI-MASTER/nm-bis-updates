@@ -1,11 +1,11 @@
 {
   "schema": 1,
   "packageName": "kr.co.nugurimotors.nmbis.navpreview",
-  "versionCode": 1000192,
+  "versionCode": 1000193,
   "versionName": "6.7.46-NAVI-PREVIEW",
-  "releaseNotes": "NMBIS 2 18차\n앱 표시 이름을 NMBIS 2로 바꾸고 선택한 마스코트 아이콘을 적용합니다. 기존 NAVI PREVIEW 앱에 업데이트 설치하며 로그인·기기 등록과 설정을 유지합니다. 앞선 수지성복동 경로 보정과 정류장 방송 기능을 포함합니다. 실제 Kakao 안내는 현장에서 추가 확인이 필요합니다.",
-  "apkUrl": "https://raw.githubusercontent.com/NEOGURI-MASTER/nm-bis-updates/navi-preview/NM_BIS_NAVI_PREVIEW_LOGIN_065ae6df82d2.apk",
-  "sha256": "065ae6df82d2a0327dff38b202d95125714e5c09d23568775a25790e36fb14fe",
-  "sizeBytes": 86585256,
+  "releaseNotes": "NMBIS 2 19차\n한국어 TTS 엔진 검색과 오프라인 음성 후보 선택을 보완하고, 초기화 시간 초과 및 늦게 도착한 응답으로 방송 상태가 꼬이는 문제를 수정합니다. 기존 로그인·차량 설정과 안내음·말소리 연속 재생 선택을 유지하며 방송 진단에 빌드·기종 정보를 추가합니다. 합성 시험 통과와 해당 차량의 실제 청취 결과는 구분합니다. 업데이트 후 정차 상태의 테스트 방송으로 연속 재생과 실제 출력을 확인해 주세요.",
+  "apkUrl": "https://raw.githubusercontent.com/NEOGURI-MASTER/nm-bis-updates/navi-preview/NM_BIS_NAVI_PREVIEW_LOGIN_251560b69dbe.apk",
+  "sha256": "251560b69dbe90c9659883024577741b6c38c81e3f4281e45e54a0bbdc18f150",
+  "sizeBytes": 86601640,
   "minSdk": 26
 }
