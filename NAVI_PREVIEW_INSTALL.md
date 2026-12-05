@@ -1,6 +1,6 @@
 # NMBIS 2 — 설치·업데이트 및 운행 검수 안내
 
-**최신 시험 APK: 6.7.46-NAVI-PREVIEW / 빌드 #1000197**
+**최신 시험 APK: 6.7.46-NAVI-PREVIEW / 빌드 #1000198**
 
 이번 18차 배포는 앱 표시 이름을 **NMBIS 2**로 바꾸고 선택한 **마스코트 아이콘**을 적용합니다. 기존 NAVI PREVIEW 앱에 업데이트 설치되며 로그인·기기 등록과 설정을 유지합니다. 업데이트 호환성을 위해 패키지명 `kr.co.nugurimotors.nmbis.navpreview`, 고정 서명과 기존 NAVI 업데이트 경로를 계속 사용합니다. 앱 버전명에 NAVI PREVIEW가 남아 있어도 표시 이름은 NMBIS 2입니다.
 
@@ -10,19 +10,19 @@
 
 ## 다운로드
 
-**[NMBIS 2 #1000197 APK 다운로드](https://raw.githubusercontent.com/NEOGURI-MASTER/nm-bis-updates/navi-preview/NM_BIS_NAVI_PREVIEW_LOGIN_0934b10fdfc5.apk)**
+**[NMBIS 2 #1000198 APK 다운로드](https://raw.githubusercontent.com/NEOGURI-MASTER/nm-bis-updates/navi-preview/NM_BIS_NAVI_PREVIEW_LOGIN_b049f17a08ee.apk)**
 
-- 파일명: `NM_BIS_NAVI_PREVIEW_LOGIN_0934b10fdfc5.apk`
+- 파일명: `NM_BIS_NAVI_PREVIEW_LOGIN_b049f17a08ee.apk`
 - 업데이트 호환 패키지 (기존 NAVI PREVIEW): `kr.co.nugurimotors.nmbis.navpreview`
-- 파일 크기: **86,798,248 bytes (약 82.8 MiB)**
-- SHA-256: `0934b10fdfc50c1743a1ea4d50eb89a796e57194eaa396c93f5a3ecdc6be8a96`
+- 파일 크기: **86,814,632 bytes (약 82.8 MiB)**
+- SHA-256: `b049f17a08ee4689a3180f44331cb00a755527e6c4eda396e89e8c1b21055e44`
 - [최신 자동 빌드 검증 내역](https://github.com/NEOGURI-MASTER/nm-bis/actions/workflows/navi-preview-build.yml)
 
 ## 기존 NAVI PREVIEW 또는 NMBIS 2가 설치되어 있으면
 
 1. **기존 NAVI PREVIEW 또는 NMBIS 2 앱을 삭제하지 마세요. NM-BMS 기기 등록도 해제하지 마세요.**
 2. 운행을 종료하고 앱을 다시 열었을 때 **앱 업데이트 안내**가 나타나면 **업데이트**를 누릅니다. 표시되지 않으면 위 APK를 내려받아 **기존 앱 위에 업데이트 설치**합니다. 설치가 끝나면 앱 이름과 아이콘이 NMBIS 2로 표시됩니다.
-3. 태블릿 화면의 좌측 하단 빌드번호가 **#1000197**인지 확인합니다. 화면이 좁아 번호를 찾기 어려우면 **환경 설정 → 통근 시험 자료**에 **시험 자료 묶음 적용 / 운영 자료로 돌아가기** 두 버튼이 있는지 확인합니다. 설정 화면의 버전명은 이전 PREVIEW와 같을 수 있습니다.
+3. 태블릿 화면의 좌측 하단 빌드번호가 **#1000198**인지 확인합니다. 화면이 좁아 번호를 찾기 어려우면 **환경 설정 → 통근 시험 자료**에 **시험 자료 묶음 적용 / 운영 자료로 돌아가기** 두 버튼이 있는지 확인합니다. 설정 화면의 버전명은 이전 PREVIEW와 같을 수 있습니다.
 4. 기존 로그인·기기 등록 상태가 유지되는지 확인합니다. 고정 서명이 일치하는 업데이트 APK는 기존 앱 데이터에 설치됩니다.
 5. 카카오 연결은 기존에 저장한 키가 있으면 그대로 사용하고, 저장한 키가 없으면 앱에 포함된 기본 키를 사용합니다. 업데이트를 위해 키를 다시 입력할 필요가 없습니다.
 
@@ -42,7 +42,7 @@
 
 ## 먼저 확인할 범위
 
-| 구분 | #1000197 상태 |
+| 구분 | #1000198 상태 |
 | --- | --- |
 | 빌드·검증 기록 | 위 자동 빌드 검증 내역에서 해당 버전을 확인 |
 | 5-A 대상 23개 방향의 경유 지점 자료 | 23개 모두 적용; M6410 출근은 현재 GBIS 종점으로 갱신 |
