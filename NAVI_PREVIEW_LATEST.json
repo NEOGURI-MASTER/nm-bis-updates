@@ -1,11 +1,11 @@
 {
   "schema": 1,
   "packageName": "kr.co.nugurimotors.nmbis.navpreview",
-  "versionCode": 1000204,
+  "versionCode": 1000205,
   "versionName": "6.7.46-NAVI-PREVIEW",
-  "releaseNotes": "NMBIS 2 V10 · #1000204\n\n통근·노선, 고속·시외, 일반운행 화면을 정리했습니다. 운행 화면에서 출발·도착·휴게소·안전벨트 방송과 TV 출력을 바로 조작할 수 있습니다.\n\n중앙 관리 시트 8개 탭을 함께 확인하고, 갱신에 실패하면 마지막 정상 데이터를 유지합니다. 설정에서 적용된 데이터 정보를 확인할 수 있습니다. 기존 로그인과 관리자 권한, 원본 안내방송, NAVI 무음을 유지합니다.\n\n운행을 마치고 안전하게 정차한 뒤 기존 앱을 삭제하지 않고 업데이트하세요. 운행 중에는 설치하지 마세요. 차량 GPS·TTS·HDMI/TV·오프라인 운행은 실차 미검증 상태입니다. 검증되지 않은 노선의 GPS 자동방송은 비활성 상태로 유지합니다.",
-  "apkUrl": "https://raw.githubusercontent.com/NEOGURI-MASTER/nm-bis-updates/navi-preview/NM_BIS_NAVI_PREVIEW_LOGIN_945602d5e793.apk",
-  "sha256": "945602d5e79380f6f98127b8f346a2390eff41181119aeb5eac54c74f5a4cf3e",
+  "releaseNotes": "NMBIS 2 V10 · #1000205\n\n왼쪽 메뉴의 앱 이름을 한 줄로 맞추고 휴대폰과 태블릿에 앱 아이콘을 표시합니다. 새로 앱을 열 때 진행 중인 운행이 없으면 이전 노선을 자동으로 선택하지 않습니다.\n\n고속/시외 메뉴와 일반운행을 분리했습니다. 운행 중에 일반운행을 선택하면 현재 운행을 유지하거나 종료하고 이동할 수 있습니다. 고속/시외 기사 화면에서 승객 화면 미리보기와 무음 검증 버튼을 뺐습니다. 경유지가 확인된 노선은 기사 화면과 승객 TV 하단에서 경유지 이름을 확인할 수 있습니다.\n\n기존 로그인과 NAVI, TV 제어, 수동 안내방송은 유지됩니다. GPS 검증을 마치지 않은 노선에서는 자동방송이 작동하지 않습니다.\n\n운행 종료 후 안전하게 정차한 상태에서 기존 앱을 삭제하지 않고 업데이트하세요. 차량 GPS·TV·음성·오프라인 운행은 실차 미검증 상태입니다.",
+  "apkUrl": "https://raw.githubusercontent.com/NEOGURI-MASTER/nm-bis-updates/navi-preview/NM_BIS_NAVI_PREVIEW_LOGIN_e9800887afb7.apk",
+  "sha256": "e9800887afb784f9e185854da3a52f3e6998bd7d1eefed88c7ead03b09f2be95",
   "sizeBytes": 87204109,
   "minSdk": 26
 }
