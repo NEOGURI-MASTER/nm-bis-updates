@@ -1,4 +1,4 @@
-name: Publish signed NM-BIS 179
+name: Verify public NM-BIS 179 downloads
 on:
   push:
     branches: ['release/nm-bis-179']
@@ -15,129 +15,58 @@ jobs:
       github.ref == 'refs/heads/release/nm-bis-179' && github.event.repository.private == false
     runs-on: ubuntu-24.04
     timeout-minutes: 10
-    permissions:
-      contents: write
     steps:
-      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
-        with:
-          persist-credentials: false
-      - name: Check package, pinned digests, version, update URL and signing identity
-        shell: bash
+      - name: Verify latest update and signed package as a logged-out device
         run: |
-          set -euo pipefail
-          cd dist
-          cat parts/part-* > NM_BIS_179.apk
-          echo '705eee2999d6eee86ecbc4d5b8bcc6898cef852bf9481442e9bfe83183b4bb94  latest.json' | sha256sum --check
-          echo '907f02f4a3b075d43043a8e1807ea0e9489bbd115d06becaad704bfa10814bf0  NM_BIS_179.apk' | sha256sum --check
           python3 - <<'PY'
-          import json, pathlib, hashlib
-          d=json.loads(pathlib.Path('latest.json').read_text())
-          apk=pathlib.Path('NM_BIS_179.apk')
-          assert d == dict(schema=1, packageName='kr.co.nugurimotors.nmbis', versionCode=179,
-              versionName='6.8.11-TEST', releaseNotes=d['releaseNotes'],
-              apkUrl='https://github.com/NEOGURI-MASTER/nm-bis-updates/releases/download/nm-bis-179/NM_BIS_179.apk',
-              sha256=hashlib.sha256(apk.read_bytes()).hexdigest(),sizeBytes=apk.stat().st_size,minSdk=26)
-          assert 0 < len(d['releaseNotes']) <= 12000 and d['releaseNotes'].startswith('NMBIS1 6.8.11-TEST')
-          PY
-          sdk="$ANDROID_HOME/build-tools/35.0.0"
-          if [ ! -x "$sdk/apksigner" ]; then
-            "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" 'build-tools;35.0.0'
-          fi
-          "$sdk/apksigner" verify --verbose --print-certs NM_BIS_179.apk | tee "$RUNNER_TEMP/signer"
-          "$sdk/aapt" dump badging NM_BIS_179.apk > "$RUNNER_TEMP/badging"
-          python3 - <<'PY'
-          import re,os,pathlib
-          temp=pathlib.Path(os.environ['RUNNER_TEMP'])
-          s=(temp/'signer').read_text()
-          digests=re.findall(r'Signer #\d+ certificate SHA-256 digest: ([0-9a-fA-F]{64})',s)
-          assert [d.lower() for d in digests]==['4219136429e3cf8c1cf24976c57b5d64e8a936d7a236b9c217aeef44190efdd3'], 'Unexpected signer'
-          b=(temp/'badging').read_text()
-          ident=re.findall(r"(?m)^package: name='([^']+)' versionCode='([^']+)' versionName='([^']*)'",b)
-          assert ident==[('kr.co.nugurimotors.nmbis','179','6.8.11-TEST')],ident
-          assert re.findall(r"(?m)^sdkVersion:'([0-9]+)'",b)==['26']
-          print('Verified BIS1 179 and existing release signer.')
-          PY
-      - name: Verify version history including drafts and publish matching assets
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          cd dist
-          python3 - <<'PY'
-          import pathlib,json,hashlib,subprocess,re,os,http.client
-          repo='NEOGURI-MASTER/nm-bis-updates'
-          def api(path,verb='GET',body=None):
-              command=['gh','api','--method',verb,'repos/'+repo+path]
-              if body is not None: command+=['--input','-']
-              return json.loads(subprocess.check_output(command,input=json.dumps(body).encode() if body is not None else None))
-          info=api('')
-          assert info['full_name']==repo and info['id']==1381605162 and not info['private'] and not info['archived']
-          def approved_history(exempt=None):
-              latest=api('/releases/latest')
-              assert latest['tag_name']=='nm-bis-178' and not latest['draft'] and not latest['prerelease']
-              releases=api('/releases?per_page=100&page=1')
-              assert 0 < len(releases)<100
-              for r in releases:
-                  if r['id']==exempt: continue
-                  assert re.fullmatch('nm-bis-[1-9][0-9]*',r['tag_name'])
-                  assert int(r['tag_name'][7:])<179
-          approved_history()
-          files={'latest.json':'application/json','NM_BIS_179.apk':'application/vnd.android.package-archive'}
-          expected={n:('sha256:'+hashlib.sha256(pathlib.Path(n).read_bytes()).hexdigest(),pathlib.Path(n).stat().st_size) for n in files}
-          doc=json.loads(pathlib.Path('latest.json').read_text())
-          tag='nm-bis-179'
-          rid=None
-          try:
-              draft=api('/releases','POST',dict(tag_name=tag,name=doc['versionName'],target_commitish='main',
-                  body=doc['releaseNotes'],draft=True,prerelease=False))
-              assert draft['draft'] is True and draft['tag_name']==tag and type(draft['id']) is int
-              rid=draft['id']
-              path='/releases/'+str(rid)
-              for name,mime in files.items():
-                  conn=http.client.HTTPSConnection('uploads.github.com',timeout=180)
+          import urllib.request as req,urllib.parse as parse,urllib.error as err,hashlib,time,json
+          class NoRedirect(req.HTTPRedirectHandler):
+              def redirect_request(self, *args): return None
+          opener=req.build_opener(NoRedirect())
+          root='https://github.com/NEOGURI-MASTER/nm-bis-updates/releases/'
+          api='https://api.github.com/repos/NEOGURI-MASTER/nm-bis-updates/releases/'
+          url=root+'latest/download/latest.json'
+          apk=root+'download/nm-bis-179/NM_BIS_179.apk'
+          def get(u,size,typ=None):
+              for _ in range(6):
+                  p=parse.urlsplit(u)
+                  assert p.scheme=='https' and p.hostname in ['api.github.com','github.com','release-assets.githubusercontent.com','objects.githubusercontent.com']
+                  headers={'User-Agent':'NM-BIS-public-verification','Cache-Control':'no-cache','Accept-Encoding':'identity'}
+                  if typ: headers['Accept']=typ
                   try:
-                      conn.request('POST','/repos/'+repo+path+'/assets?name='+name,body=pathlib.Path(name).read_bytes(),
-                          headers={'Authorization':'Bearer '+os.environ['GH_TOKEN'],'Content-Type':mime,
-                                   'User-Agent':'NM-BIS-release','Accept':'application/vnd.github+json'})
-                      response=conn.getresponse()
-                      assert response.status==201, ('Upload failed',name,response.status)
-                      asset=json.loads(response.read())
-                  finally:
-                      conn.close()
-                  assert asset['state']=='uploaded' and asset['name']==name
-                  assert (asset['digest'],asset['size'])==expected[name]
-              check=api(path)
-              assert check['draft'] and not check['prerelease'] and check['tag_name']==tag
-              assert len(check['assets'])==2 and {a['name']:(a['digest'],a['size']) for a in check['assets'] if a['state']=='uploaded'}==expected
-              approved_history(rid)
-              final=api(path,'PATCH',dict(draft=False,prerelease=False,make_latest='true'))
-              assert final['tag_name']==tag and not final['draft'] and not final['prerelease']
-              print(final['html_url'])
-          except Exception:
-              if rid is not None:
-                  state=api('/releases/'+str(rid))
-                  if state['id']==rid and state['draft'] and state['tag_name']==tag:
-                      subprocess.run(['gh','api','--method','DELETE','repos/'+repo+'/releases/'+str(rid)],check=True)
-              raise
-          PY
-      - name: Verify both downloads without signing in
-        run: |
-          cd dist
-          python3 - <<'PY'
-          import time,json,hashlib,urllib.request,pathlib
-          doc=json.loads(pathlib.Path('latest.json').read_text())
-          feed='https://github.com/NEOGURI-MASTER/nm-bis-updates/releases/latest/download/latest.json'
-          def get(url,size):
-              req=urllib.request.Request(url,headers={'Cache-Control':'no-cache','User-Agent':'NM-BIS-update-check','Accept-Encoding':'identity'})
-              with urllib.request.urlopen(req,timeout=35) as r:
-                  return r.read(size+1)
-          for attempt in range(10):
-              try:
-                  assert get(feed,100000)==pathlib.Path('latest.json').read_bytes()
-                  apk=get(doc['apkUrl'],doc['sizeBytes'])
-                  assert len(apk)==doc['sizeBytes'] and hashlib.sha256(apk).hexdigest()==doc['sha256']
-                  print('Verified latest.json and signed APK, size and SHA-256:',len(apk),doc['sha256'])
+                      with opener.open(req.Request(u,headers=headers),timeout=40) as r:
+                          buf=r.read(size+1)
+                          print(p.hostname,p.path if p.hostname in ('api.github.com','github.com') else 'asset',r.status,len(buf),flush=True)
+                          return buf
+                  except err.HTTPError as e:
+                      print(p.hostname,p.path if p.hostname in ('api.github.com','github.com') else 'asset',e.code,flush=True)
+                      if e.code in (301,302,303,307,308) and e.headers.get('Location'):
+                          u=parse.urljoin(u,e.headers['Location'])
+                          continue
+                      return b''
+              return b''
+          def digest(data): return hashlib.sha256(data).hexdigest()
+          def check():
+              meta=get(url,100000)
+              if digest(meta)!='705eee2999d6eee86ecbc4d5b8bcc6898cef852bf9481442e9bfe83183b4bb94':return False
+              data=json.loads(meta)
+              assert data['packageName']=='kr.co.nugurimotors.nmbis' and data['versionCode']==179 and data['apkUrl']==apk
+              actual=get(apk,data['sizeBytes'])
+              return len(actual)==data['sizeBytes']==19243096 and digest(actual)==data['sha256']=='907f02f4a3b075d43043a8e1807ea0e9489bbd115d06becaad704bfa10814bf0'
+          for n in range(9):
+              if check():
+                  print('PASS: anonymous latest.json and NM_BIS_179.apk verified by exact length and SHA-256')
                   break
-              except Exception:
-                  if attempt==9: raise
-                  time.sleep(6)
+              if n in (0,4):
+                  info=get(api+'latest',200000)
+                  if info:
+                      r=json.loads(info)
+                      print('Anonymous latest release',r['tag_name'],[(a['name'],a['state']) for a in r['assets']])
+                  for link in (root+'download/nm-bis-179/latest.json',url+'?version=179',root+'download/nm-bis-178/latest.json'):
+                      d=get(link,100000)
+                      if d:print('Observed version',json.loads(d).get('versionCode'))
+                  a=get(apk,19243096)
+                  print('Direct download verified',digest(a)=='907f02f4a3b075d43043a8e1807ea0e9489bbd115d06becaad704bfa10814bf0')
+              if n==8:raise SystemExit('Not yet accessible')
+              time.sleep(18)
           PY
