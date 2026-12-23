@@ -39,13 +39,24 @@ jobs:
               sha256=hashlib.sha256(apk.read_bytes()).hexdigest(),sizeBytes=apk.stat().st_size,minSdk=26)
           assert 0 < len(d['releaseNotes']) <= 12000 and d['releaseNotes'].startswith('NMBIS1 6.8.11-TEST')
           PY
-          sdk="$(find "$ANDROID_HOME/build-tools" -mindepth 1 -maxdepth 1 -type d | sort -V | tail -1)"
-          "$sdk/apksigner" verify --print-certs NM_BIS_179.apk > "$RUNNER_TEMP/signer"
-          test "$(grep -c 'certificate SHA-256 digest:' "$RUNNER_TEMP/signer")" = 1
-          grep -Fx 'Signer #1 certificate SHA-256 digest: 4219136429e3cf8c1cf24976c57b5d64e8a936d7a236b9c217aeef44190efdd3' "$RUNNER_TEMP/signer"
+          sdk="$ANDROID_HOME/build-tools/35.0.0"
+          if [ ! -x "$sdk/apksigner" ]; then
+            "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" 'build-tools;35.0.0'
+          fi
+          "$sdk/apksigner" verify --verbose --print-certs NM_BIS_179.apk | tee "$RUNNER_TEMP/signer"
           "$sdk/aapt" dump badging NM_BIS_179.apk > "$RUNNER_TEMP/badging"
-          grep -F "package: name='kr.co.nugurimotors.nmbis' versionCode='179' versionName='6.8.11-TEST'" "$RUNNER_TEMP/badging"
-          grep -Fx "sdkVersion:'26'" "$RUNNER_TEMP/badging"
+          python3 - <<'PY'
+          import re,os,pathlib
+          temp=pathlib.Path(os.environ['RUNNER_TEMP'])
+          s=(temp/'signer').read_text()
+          digests=re.findall(r'Signer #\d+ certificate SHA-256 digest: ([0-9a-fA-F]{64})',s)
+          assert [d.lower() for d in digests]==['4219136429e3cf8c1cf24976c57b5d64e8a936d7a236b9c217aeef44190efdd3'], 'Unexpected signer'
+          b=(temp/'badging').read_text()
+          ident=re.findall(r"(?m)^package: name='([^']+)' versionCode='([^']+)' versionName='([^']*)'",b)
+          assert ident==[('kr.co.nugurimotors.nmbis','179','6.8.11-TEST')],ident
+          assert re.findall(r"(?m)^sdkVersion:'([0-9]+)'",b)==['26']
+          print('Verified BIS1 179 and existing release signer.')
+          PY
       - name: Verify version history including drafts and publish matching assets
         env:
           GH_TOKEN: ${{ github.token }}
