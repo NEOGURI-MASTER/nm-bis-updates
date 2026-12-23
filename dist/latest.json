@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "packageName": "kr.co.nugurimotors.nmbis",
+  "versionCode": 179,
+  "versionName": "6.8.11-TEST",
+  "releaseNotes": "NMBIS1 6.8.11-TEST\n내비게이션 전용 경로보정 자료로 인해 통근 노선 동기화가 중단되던 문제를 수정했습니다.\n기존 즐겨찾기와 운행 설정은 유지됩니다.\n운행 종료 후 정차 상태에서 업데이트하고 노선 동기화를 확인해 주세요.",
+  "apkUrl": "https://github.com/NEOGURI-MASTER/nm-bis-updates/releases/download/nm-bis-179/NM_BIS_179.apk",
+  "sha256": "907f02f4a3b075d43043a8e1807ea0e9489bbd115d06becaad704bfa10814bf0",
+  "sizeBytes": 19243096,
+  "minSdk": 26
+}
