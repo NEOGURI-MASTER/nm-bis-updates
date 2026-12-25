@@ -1,11 +1,11 @@
 {
   "schema": 1,
   "packageName": "kr.co.nugurimotors.nmbis.navpreview",
-  "versionCode": 1000207,
-  "versionName": "6.7.46-NAVI-PREVIEW",
-  "releaseNotes": "NMBIS 2 V10 · #1000207\n\n고속/시외 → 노선 선택을 열면 운수사 목록 위에 ★ 즐겨찾기가 표시됩니다. 노선이나 세부 경유편 옆의 ☆을 눌러 저장하고 ★을 눌러 해제할 수 있습니다. 기존에 저장한 노선은 현재 등록 목록에서 노선번호가 일치하면 함께 표시됩니다.\n\n운수사·운행 방향·노선 묶음·세부 경유편의 즐겨찾기를 각각 구분합니다. 일시적으로 목록에 없는 노선의 저장 정보는 유지하며, 기존 저장 식별자를 비슷한 이름의 다른 노선으로 임의 연결하지 않습니다.\n\n기존 로그인, NAVI, 정류장 진행 표시, 야간 모드, TV 및 안내방송 제어와 운행 중 변경 제한을 유지합니다. GPS 검증을 마치지 않은 노선에 자동방송 승인을 추가하지 않습니다.\n\n운행 종료 후 안전하게 정차한 상태에서 기존 앱 위에 업데이트하세요. 앱을 삭제하거나 데이터를 초기화하지 마세요. 실제 기사 계정 로그인과 차량별 GPS·TV·음성·오프라인 운행은 실차 미검증 상태입니다.",
-  "apkUrl": "https://raw.githubusercontent.com/NEOGURI-MASTER/nm-bis-updates/navi-preview/NM_BIS_NAVI_PREVIEW_LOGIN_2cf808439dc3.apk",
-  "sha256": "2cf808439dc3d70472fd8ed629e939d8227134de230b55d6fb8651e7248fce84",
-  "sizeBytes": 87236877,
+  "versionCode": 1000208,
+  "versionName": "6.7.47-NAVI-PREVIEW",
+  "releaseNotes": "근접 정류장 판정과 GPS 누락 시 순번 확인 안내를 개선했습니다.\n방송 엔진이 준비된 경우 오프라인 음성 정보가 확인되지 않아도 운행을 시작할 수 있습니다.\n일시 중단된 정류장 방송은 같은 운행과 정류장에 한해 30초 안에 한 번 다시 안내합니다.\n정확한 위치 설정 안내와 통근·광역 운행 복구 확인을 추가했습니다. 이전 운행을 이어갈 때는 노선과 순번을 확인하세요.\n운행을 마치고 안전하게 정차한 뒤 기존 앱 위에 설치하세요. 앱을 삭제하거나 데이터를 초기화하지 마세요.\n차량별 GPS·TV·통화 중 방송과 실제 기사 계정 로그인은 실차 검증이 필요합니다.",
+  "apkUrl": "https://raw.githubusercontent.com/NEOGURI-MASTER/nm-bis-updates/navi-preview/NM_BIS_NAVI_PREVIEW_LOGIN_a51698bc88ab.apk",
+  "sha256": "a51698bc88abac93da495fac721b596410ece1867c3aee41bfdb950b7aaf5f09",
+  "sizeBytes": 87286029,
   "minSdk": 26
 }
