@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "packageName": "kr.co.nugurimotors.nmbis",
+  "versionCode": 180,
+  "versionName": "6.8.12-TEST",
+  "releaseNotes": "NMBIS1 6.8.12-TEST (#180)\n· 광역 근접 정류장의 GPS 정확도 판정과 통근·광역 음성 준비 확인을 개선했습니다.\n· GPS가 끊긴 뒤 다음 정류장 부근이면 순번 확인을 안내합니다. 직접 확인 전에는 자동으로 건너뛰지 않습니다.\n· 정밀 위치 안내, 일시적인 통화 중단 후 유효한 방송만 복구, 재실행 시 이전 운행 확인을 추가했습니다.\n· 고속·시외는 승인 좌표가 없는 계통에서 수동 안내를 유지합니다. 위치 관측은 관리자 전용입니다.\n· 동기화 시 현재 저장 자료와 최근 실패 내역을 따로 표시합니다.\n운행 종료 후 기존 앱을 삭제하지 말고 업데이트하세요. 실제 차량의 위치·TV·스피커·오프라인 재생은 출발 전 확인해 주세요.",
+  "apkUrl": "https://github.com/NEOGURI-MASTER/nm-bis-updates/releases/download/nm-bis-180/NM_BIS_180.apk",
+  "sha256": "9e5087ab809f8d2b59d2acda51f47d16f561aacdf2917f14fde126d091c55362",
+  "sizeBytes": 19308632,
+  "minSdk": 26
+}
