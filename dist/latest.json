@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "packageName": "kr.co.nugurimotors.nmbis",
+  "versionCode": 181,
+  "versionName": "6.8.13-TEST",
+  "releaseNotes": "NMBIS1 6.8.13-TEST (#181)\n· 이 버전부터 로그인 없이 앱을 실행하거나 앱으로 돌아오면 새 버전을 확인합니다. 계속 사용하는 동안에는 15분마다 확인합니다.\n· 확인에 실패하면 1분 후 자동으로 다시 시도합니다.\n· ‘나중에’를 누르거나 설치를 마치지 않아도 앱으로 돌아오거나 운행을 마치면 다시 안내합니다. 기사 메인 화면에서도 직접 확인할 수 있습니다.\n· 운행 중에는 설치 안내를 미룹니다. 일시 정지, 안내방송, 승객 영상과 TV 사용 중에도 설치를 보류합니다.\n운행을 마치고 안전하게 정차한 뒤 기존 앱을 삭제하지 말고 업데이트하세요. Android 설치 화면에서 직접 승인해야 설치됩니다.",
+  "apkUrl": "https://github.com/NEOGURI-MASTER/nm-bis-updates/releases/download/nm-bis-181/NM_BIS_181.apk",
+  "sha256": "7a522a44d303bbc6cbbc037c450eb796d445c8a82c55dcdf6f19d63e09f65b18",
+  "sizeBytes": 19308632,
+  "minSdk": 26
+}
