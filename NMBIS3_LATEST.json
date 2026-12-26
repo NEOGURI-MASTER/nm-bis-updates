@@ -1,11 +1,11 @@
 {
   "schema": 1,
   "packageName": "kr.co.nugurimotors.nmbis3",
-  "versionCode": 3,
-  "versionName": "NMBIS3 - 3.0.0-DEV03",
-  "releaseNotes": "왼쪽 LED 메뉴에서 단독사용·장치지정·즐겨찾기를 선택하세요. 상단은 연결 상태와 재시도 중심으로 바뀌었습니다.\n차량 변경 확인, 전광판 편집, TV 재출력, 가로 운행 화면과 중단 복구를 개선했습니다.\n정차 후 운행과 전광판 전송을 마치고 승객 TV를 끈 뒤 업데이트해 주세요. 기존 앱은 삭제하지 마세요.",
-  "apkUrl": "https://github.com/NEOGURI-MASTER/nm-bis-updates/releases/download/nmbis3-3/NMBIS3-3-44307811f9fb.apk",
-  "sha256": "44307811f9fb431f65f7417ce64b408756020252a0536e59fab5127cffb48ba6",
-  "sizeBytes": 88167132,
+  "versionCode": 5,
+  "versionName": "NMBIS3 - 3.0.0-DEV05",
+  "releaseNotes": "차량번호 뒤 네 자리를 입력하면 전체 번호와 등록 전광판을 확인할 수 있습니다.\n192×16 전광판 한 대만 장착한 차량도 지원합니다. 설정을 간소화하고 화면 밝기를 100%로 고정했습니다.\n정차 후 운행과 전광판 전송을 마치고 승객 TV를 끈 뒤 업데이트해 주세요. 기존 앱은 삭제하지 마세요.",
+  "apkUrl": "https://github.com/NEOGURI-MASTER/nm-bis-updates/releases/download/nmbis3-5/NMBIS3-5-c08219da905a.apk",
+  "sha256": "c08219da905a93505d27a8a242f0bf3e3e119b79aa82a5c5f473f9f3d41f5139",
+  "sizeBytes": 88117980,
   "minSdk": 26
 }
