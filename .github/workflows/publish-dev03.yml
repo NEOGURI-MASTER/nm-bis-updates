@@ -1,0 +1,234 @@
+name: Publish NMBIS3 3 verified update
+'on':
+  push:
+    branches: ['release/nmbis3-3']
+    paths: ['.github/workflows/publish-dev03.yml']
+permissions: {}
+concurrency:
+  group: nm-bis-public-release
+  cancel-in-progress: false
+jobs:
+  release:
+    if: >-
+      github.repository == 'NEOGURI-MASTER/nm-bis-updates' &&
+      github.repository_id == '1381605162' &&
+      github.ref == 'refs/heads/release/nmbis3-3' &&
+      github.event.repository.private == false
+    permissions:
+      contents: write
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      EXPECTED_SHA256: '44307811f9fb431f65f7417ce64b408756020252a0536e59fab5127cffb48ba6'
+      EXPECTED_BYTES: '88167132'
+      GIT_TERMINAL_PROMPT: '0'
+    steps:
+      - name: Check pinned receipt and fetch only APK parts
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$EXPECTED_SHA256" =~ ^[a-f0-9]{64}$ ]]
+          [[ "$EXPECTED_BYTES" =~ ^[1-9][0-9]{6,7}$ ]]
+          test "$EXPECTED_BYTES" -le 96000000
+          test -n "$ANDROID_HOME"
+          if [ ! -x "$ANDROID_HOME/build-tools/35.0.0/apksigner" ]; then
+            "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" 'build-tools;35.0.0'
+          fi
+          git init -q
+          git remote add origin https://github.com/NEOGURI-MASTER/nm-bis-updates.git
+          git config remote.origin.promisor true
+          git config remote.origin.partialclonefilter blob:none
+          git fetch --no-tags --depth=1 --filter=blob:none origin "$GITHUB_REF"
+          test "$(git rev-parse FETCH_HEAD)" = "$GITHUB_SHA"
+          if git cat-file -e "$GITHUB_SHA:dist/parts" 2>/dev/null; then
+            git checkout "$GITHUB_SHA" -- dist/parts
+          fi
+      - name: Validate signed bytes, Android manifest and production signer
+        shell: bash
+        run: |
+          set -euo pipefail
+          cat > "$RUNNER_TEMP/publish3.py" <<'PYCODE'
+          import hashlib
+          import http.client
+          import json
+          import os
+          from pathlib import Path
+          import re
+          import subprocess
+          import sys
+          import time
+          from urllib.parse import urljoin, urlsplit
+
+          REPO = "NEOGURI-MASTER/nm-bis-updates"
+          CERT = "4219136429e3cf8c1cf24976c57b5d64e8a936d7a236b9c217aeef44190efdd3"
+          PACKAGE = "kr.co.nugurimotors.nmbis3"
+          ENTRY = "kr.co.nugurimotors.nmbis.auth.NaviPreviewEntryActivity"
+          VERSION = "NMBIS3 - 3.0.0-DEV03"
+          CODE = 3
+          TAG = f"nmbis3-{CODE}"
+          TITLE = f"{VERSION} (#{CODE})"
+          NOTES = '왼쪽 LED 메뉴에서 단독사용·장치지정·즐겨찾기를 선택하세요. 상단은 연결 상태와 재시도 중심으로 바뀌었습니다.\n차량 변경 확인, 전광판 편집, TV 재출력, 가로 운행 화면과 중단 복구를 개선했습니다.\n정차 후 운행과 전광판 전송을 마치고 승객 TV를 끈 뒤 업데이트해 주세요. 기존 앱은 삭제하지 마세요.'
+          SHA = os.environ["EXPECTED_SHA256"]
+          SIZE = int(os.environ["EXPECTED_BYTES"])
+          PREFIX = SHA[:12]
+          ASSET = f"NMBIS3-{CODE}-{PREFIX}.apk"
+          RELEASE_URL = f"https://github.com/{REPO}/releases/download/{TAG}/{ASSET}"
+          TMP = Path(os.environ["RUNNER_TEMP"])
+          APK = TMP / ASSET
+          def require(condition, message):
+              if not condition:
+                  raise SystemExit(message)
+
+
+          def anonymous(url, size, digest, legacy=False):
+              """Match the installed clients' host and redirect limits. No token or signed URL in logs."""
+              hosts = {"raw.githubusercontent.com", "objects.githubusercontent.com", "release-assets.githubusercontent.com"}
+              if not legacy:
+                  hosts.add("github.com")
+              for attempt in range(12):
+                  current = url
+                  try:
+                      for hop in range(4):
+                          p = urlsplit(current)
+                          require(p.scheme == "https" and p.hostname in hosts and p.port in (None, 443)
+                                  and p.username is None and p.password is None, "Unexpected redirect")
+                          if hop:
+                              require(p.hostname in {"objects.githubusercontent.com","release-assets.githubusercontent.com"}, "Refuse unexpected redirect")
+                          conn = http.client.HTTPSConnection(p.hostname, timeout=45)
+                          try:
+                              conn.request("GET", p.path + ("?" + p.query if p.query else ""),
+                                           headers={"Accept-Encoding": "identity", "Cache-Control": "no-cache",
+                                                    "User-Agent": "NMBIS3-Android-check"})
+                              res = conn.getresponse()
+                              if res.status in (301, 302, 303, 307, 308):
+                                  dest = res.getheader("Location")
+                                  require(dest and hop < 3, "Invalid redirect chain")
+                                  current = urljoin(current, dest)
+                                  continue
+                              if res.status == 200:
+                                  data = res.read(size + 1)
+                                  if len(data) == size and hashlib.sha256(data).hexdigest() == digest:
+                                      return data
+                              break
+                          finally:
+                              conn.close()
+                  except (OSError, http.client.HTTPException):
+                      pass
+                  if attempt < 11:
+                      time.sleep(12)
+              raise SystemExit("Anonymous read-back failed for " + urlsplit(url).path)
+
+
+          def verify_apk():
+              require(APK.is_file() and not APK.is_symlink() and APK.stat().st_size == SIZE, "Unexpected APK size")
+              with APK.open("rb") as fp:
+                  require(hashlib.file_digest(fp, "sha256").hexdigest() == SHA, "Unexpected APK SHA-256")
+
+
+          def check():
+              parts = Path("dist/parts")
+              if parts.exists():
+                  require(not parts.is_symlink() and not parts.parent.is_symlink() and parts.is_dir(),
+                          "Invalid parts directory")
+                  entries = sorted(parts.iterdir())
+                  require(entries and len(entries) <= 10000, "Invalid part count")
+                  with APK.open("xb") as out:
+                      for item in entries:
+                          require(re.fullmatch(r"part-[A-Za-z0-9._-]+", item.name)
+                                  and not item.is_symlink() and item.is_file()
+                                  and 0 < item.stat().st_size <= SIZE - out.tell(), "Invalid APK part")
+                          out.write(item.read_bytes())
+              else:
+                  raise SystemExit("Missing package")
+              verify_apk()
+              sdk = Path(os.environ["ANDROID_HOME"]) / "build-tools/35.0.0"
+              def tool(name, *args):
+                  return subprocess.check_output([sdk/name, *args, APK], text=True, timeout=120)
+              info = tool("aapt", "dump", "badging")
+              require(info.startswith(f"package: name='{PACKAGE}' versionCode='{CODE}' versionName='{VERSION}'") and
+                      re.findall(r"^sdkVersion:\s*'(\d+)'", info, re.M) == ["26"] and
+                      re.findall(r"^launchable-activity: name='([^']+)'", info, re.M) == [ENTRY] and
+                      "application-debuggable" not in info, "Wrong Android package/version/launcher or SDK")
+              certs = tool("apksigner", "verify", "--verbose", "--print-certs")
+              require(re.findall(r"^signer #\d+ certificate sha-256 digest:\s*([0-9a-f]{64})", certs.lower(), re.M)
+                      == [CERT], "APK signer mismatch")
+              print("Verified private build receipt against APK identity, signer, byte count and SHA-256:", SHA, SIZE)
+
+
+          def api(path, payload=None, method="GET", binary=False):
+              # Authenticate only to these exact API endpoints. Never follow their redirects.
+              host = "uploads.github.com" if binary else "api.github.com"
+              headers = {"Accept": "application/vnd.github+json", "User-Agent": "NMBIS3-release",
+                         "Authorization": "Bearer " + os.environ["GH_TOKEN"]}
+              body = None
+              if binary:
+                  headers["Content-Type"] = "application/vnd.android.package-archive"
+                  body = APK.read_bytes()
+              elif payload is not None:
+                  headers["Content-Type"] = "application/json"
+                  body = json.dumps(payload).encode()
+              conn = http.client.HTTPSConnection(host, timeout=240)
+              try:
+                  conn.request(method, "/repos/" + REPO + path, body=body, headers=headers)
+                  res = conn.getresponse()
+                  require(res.status in (200, 201), f"GitHub API {method} {path} failed with status {res.status}")
+                  return json.loads(res.read())
+              finally:
+                  conn.close()
+
+
+          def check_stable():
+              stable = api("/releases/latest")
+              require(not stable["draft"] and not stable["prerelease"] and
+                      stable["tag_name"] == "nm-bis-182" and stable["id"] == 497909449, "Unexpected BIS1 latest release")
+              return stable["id"]
+
+
+          def publish_release(stage):
+              releases = api("/releases?per_page=100")
+              candidates = [r for r in releases if r["tag_name"] == TAG]
+              require(len(candidates) <= 1, "Duplicate release tag")
+              release = candidates[0] if candidates else api("/releases", dict(tag_name=TAG,
+                  target_commitish=stage, name=TITLE, body=NOTES, draft=True, prerelease=True,
+                  make_latest="false"), "POST")
+              require(release["prerelease"] and release["tag_name"] == TAG and release["name"] == TITLE
+                      and release["target_commitish"] == stage, "Unexpected existing release")
+              rid = release["id"]
+              path = f"/releases/{rid}"
+              if release["draft"] and not release["assets"]:
+                  api(f"{path}/assets?name={ASSET}", method="POST", binary=True)
+              now = api(path)
+              require(now["prerelease"] and len(now["assets"]) == 1, "Unexpected asset list")
+              asset = now["assets"][0]
+              require(asset["state"] == "uploaded" and asset["name"] == ASSET and asset["size"] == SIZE
+                      and asset.get("digest") == "sha256:" + SHA,
+                      "Unexpected asset identity")
+              if now["draft"]:
+                  now = api(path, dict(draft=False, prerelease=True, make_latest="false"), "PATCH")
+              require(now["prerelease"] and not now["draft"] and now["tag_name"] == TAG, "Prerelease was not published")
+              require(len(now["assets"]) == 1 and now["assets"][0]["browser_download_url"] == RELEASE_URL,
+                      "Published URL does not match the new updater")
+              require(api("/git/ref/tags/" + TAG)["object"]["sha"] == stage, "Unexpected tag target")
+
+
+
+          def publish():
+              verify_apk()
+              stage = os.environ["GITHUB_SHA"]
+              require(os.environ["GITHUB_REPOSITORY"]==REPO and os.environ["GITHUB_REF"]=="refs/heads/release/nmbis3-3","Unexpected reference")
+              require(api("/git/ref/heads/release/nmbis3-3")["object"]["sha"]==stage,"Release branch moved")
+              check_stable()
+              publish_release(stage)
+              anonymous(RELEASE_URL,SIZE,SHA)
+              check_stable()
+              print("PASS NMBIS3 signed prerelease and public APK read-back", SHA, SIZE)
+
+          if __name__ == "__main__":
+              {"check": check, "publish": publish}[sys.argv[1]]()
+          PYCODE
+          python3 -I "$RUNNER_TEMP/publish3.py" check
+      - name: Publish NMBIS3 prerelease and verify anonymous download before feed activation
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 -I "$RUNNER_TEMP/publish3.py" publish
