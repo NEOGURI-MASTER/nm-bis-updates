@@ -1,11 +1,11 @@
 {
   "schema": 1,
   "packageName": "kr.co.nugurimotors.nmbis.navpreview",
-  "versionCode": 1000209,
-  "versionName": "6.7.48-NAVI-PREVIEW",
-  "releaseNotes": "이 버전부터 앱을 실행하거나 앱으로 돌아오면 새 버전을 확인합니다. 앱을 계속 사용하면 15분마다 확인합니다.\n확인에 실패하면 1분 후 다시 시도합니다. 업데이트를 미루면 앱으로 돌아오거나 운행을 마쳤을 때 다시 안내합니다.\n운행 중에는 설치 안내를 보류합니다. 운행을 마치고 안전하게 정차한 뒤 업데이트하세요.\n기존 앱을 삭제하거나 데이터를 초기화하지 마세요.",
-  "apkUrl": "https://raw.githubusercontent.com/NEOGURI-MASTER/nm-bis-updates/navi-preview/NM_BIS_NAVI_PREVIEW_LOGIN_56923e32d5a5.apk",
-  "sha256": "56923e32d5a571a74eb188bf6d961fedd6bb4170049f42d57c1cfedd34269ca1",
+  "versionCode": 1000210,
+  "versionName": "6.7.49-NAVI-PREVIEW",
+  "releaseNotes": "앱을 켜거나 다시 열면 새 버전을 자동으로 확인합니다. 로그인 화면에서도 안내를 받을 수 있습니다.\n‘나중에’를 누르거나 안내를 닫은 직후 같은 창이 연달아 뜨지 않도록 개선했습니다. 앱으로 돌아오거나 운행을 마치면 다시 안내합니다.\n앱을 계속 사용하면 15분마다 확인하고, 통신에 실패하면 1분 후 다시 시도합니다.\n운행 중에는 설치를 미룹니다. 안전하게 정차해 운행을 마치고 승객 TV 출력을 끈 뒤 ‘업데이트’를 누르세요. 기존 앱은 삭제하지 마세요.",
+  "apkUrl": "https://raw.githubusercontent.com/NEOGURI-MASTER/nm-bis-updates/navi-preview/NM_BIS_NAVI_PREVIEW_LOGIN_8bee70ca6a58.apk",
+  "sha256": "8bee70ca6a58071ba2fdba878db0604bbb4c79a103ec4d7b378cd86b63ee1f12",
   "sizeBytes": 87302413,
   "minSdk": 26
 }
