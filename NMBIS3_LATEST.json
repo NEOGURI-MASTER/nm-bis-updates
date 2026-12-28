@@ -1,11 +1,11 @@
 {
   "schema": 1,
   "packageName": "kr.co.nugurimotors.nmbis3",
-  "versionCode": 15,
-  "versionName": "NMBIS3 - 3.0.0-DEV15",
-  "releaseNotes": "주간 운전석 화면에 G4 슬레이트 색상을 적용했습니다. 메뉴와 버튼 위치, 글자 크기, 야간 모드와 승객용 TV 화면은 그대로입니다.\n오프라인이면 화면 상단에 ‘오프라인 모드’가 표시되고 일반 운행만 사용할 수 있습니다. NAVI 안내는 중단되며 온라인 기본 설정은 유지됩니다.\n전광판 자동 전송이 켜져 있으면 운행 종료 후 굿모닝여행사 로고로 전환됩니다. 오프라인에서 종료하면 앱을 열어 둔 상태에서 연결이 복구되고 동일 운전자와 차량이 확인된 뒤 전송됩니다. 다음 노선을 선택하면 대기 중인 로고 전송은 취소됩니다.\n정차 후 운행과 전광판 전송을 마치고 승객 TV를 끈 뒤 업데이트해 주세요. 기존 앱은 삭제하지 마세요.",
-  "apkUrl": "https://github.com/NEOGURI-MASTER/nm-bis-updates/releases/download/nmbis3-15/NMBIS3-15-6bf9f15aae84.apk",
-  "sha256": "6bf9f15aae84340cf56bcf04293e92e6bb1e12da31a2c703b1768485af67057c",
-  "sizeBytes": 89691212,
+  "versionCode": 16,
+  "versionName": "NMBIS3 - 3.0.0-DEV16",
+  "releaseNotes": "운행 시작 후 전면·측면 전광판과 승객 TV의 진행 상황을 각각 표시합니다. 전송 중이거나 확인이 필요할 때는 팝업이 계속 남고 직접 닫을 수 있습니다. 모든 전송과 TV 출력이 확인되면 3.5초 후 자동으로 닫힙니다.\n‘전송됨 · 표출 미확인’은 기기에서 데이터를 보냈다는 뜻입니다. 실제 전광판에 노선이 표시됐는지 확인해 주세요.\n연결이 끊겼다가 복구되면 이전 전송을 새 전송으로 표시하지 않습니다. 측면만 바뀌지 않으면 LED 상태에서 ‘측면만 재전송’을 눌러 주세요.\n정차 후 운행과 전송을 마치고 승객 TV를 끈 뒤 업데이트해 주세요. 기존 앱은 삭제하지 마세요.",
+  "apkUrl": "https://github.com/NEOGURI-MASTER/nm-bis-updates/releases/download/nmbis3-16/NMBIS3-16-e14bba63852d.apk",
+  "sha256": "e14bba63852da543cf30753fe0847937cf56d30cde933d7ba577c5c9920a9ad8",
+  "sizeBytes": 89707596,
   "minSdk": 26
 }
