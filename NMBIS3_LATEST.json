@@ -1,11 +1,11 @@
 {
   "schema": 1,
   "packageName": "kr.co.nugurimotors.nmbis3",
-  "versionCode": 16,
-  "versionName": "NMBIS3 - 3.0.0-DEV16",
-  "releaseNotes": "운행 시작 후 전면·측면 전광판과 승객 TV의 진행 상황을 각각 표시합니다. 전송 중이거나 확인이 필요할 때는 팝업이 계속 남고 직접 닫을 수 있습니다. 모든 전송과 TV 출력이 확인되면 3.5초 후 자동으로 닫힙니다.\n‘전송됨 · 표출 미확인’은 기기에서 데이터를 보냈다는 뜻입니다. 실제 전광판에 노선이 표시됐는지 확인해 주세요.\n연결이 끊겼다가 복구되면 이전 전송을 새 전송으로 표시하지 않습니다. 측면만 바뀌지 않으면 LED 상태에서 ‘측면만 재전송’을 눌러 주세요.\n정차 후 운행과 전송을 마치고 승객 TV를 끈 뒤 업데이트해 주세요. 기존 앱은 삭제하지 마세요.",
-  "apkUrl": "https://github.com/NEOGURI-MASTER/nm-bis-updates/releases/download/nmbis3-16/NMBIS3-16-e14bba63852d.apk",
-  "sha256": "e14bba63852da543cf30753fe0847937cf56d30cde933d7ba577c5c9920a9ad8",
+  "versionCode": 17,
+  "versionName": "NMBIS3 - 3.0.0-DEV17",
+  "releaseNotes": "설정의 ‘기사 화면 색상’에서 G4 슬레이트, D4 새틴 실버, 야간, 자동을 선택할 수 있습니다. 자동은 오전 7시부터 오후 6시 전까지 D4, 나머지 시간에는 야간으로 전환합니다. 기존에 ‘주간’을 선택한 기기는 G4를 유지합니다.\n기사 앱의 밝기와 앱 안내방송 음량은 100%로 고정합니다. 기기 미디어 음량과 음소거, 승객 TV 화면은 그대로입니다. 정차 중 기기와 스피커 음량을 확인해 주세요.\n운행과 전송을 마치고 승객 TV를 끈 뒤 업데이트해 주세요. 기존 앱은 삭제하지 마세요.",
+  "apkUrl": "https://github.com/NEOGURI-MASTER/nm-bis-updates/releases/download/nmbis3-17/NMBIS3-17-9c5682df29c6.apk",
+  "sha256": "9c5682df29c6963d83a49eb9a2633c0cb05df6d074ed0bed730f409bfca39d76",
   "sizeBytes": 89707596,
   "minSdk": 26
 }
