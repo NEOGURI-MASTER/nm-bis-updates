@@ -1,11 +1,11 @@
 {
   "schema": 1,
   "packageName": "kr.co.nugurimotors.nmbis3",
-  "versionCode": 12,
-  "versionName": "NMBIS3 - 3.0.0-DEV12",
-  "releaseNotes": "광역·경기프리미엄버스 전면과 측면을 NM-LED와 같은 형식으로 표시합니다. P9110은 양쪽 경유지를 나누고 P9501은 긴 목적지를 두 줄로 표시합니다.\n차량 확인이 끝나기 직전에 선택한 운행 노선도 이어서 전송합니다. 전광판에 쓰기 전 일시적으로 연결이 끊기면 한 번 더 연결합니다. 전송이 끝난 뒤 같은 광역 노선을 다시 선택하면 재전송할 수 있습니다.\n정차 후 운행과 전광판 전송을 마치고 승객 TV를 끈 뒤 업데이트해 주세요. 기존 앱은 삭제하지 마세요.",
-  "apkUrl": "https://github.com/NEOGURI-MASTER/nm-bis-updates/releases/download/nmbis3-12/NMBIS3-12-76509fe577de.apk",
-  "sha256": "76509fe577de64d36f05bde4a752ed5e52af292a299c76bd1f03c4adac112910",
+  "versionCode": 13,
+  "versionName": "NMBIS3 - 3.0.0-DEV13",
+  "releaseNotes": "고속·시외 운행 노선 선택 시 대전청사→서울 등 전광판 전송이 보류되던 문제를 수정했습니다. 전면과 측면에 운전자가 확인한 출발 시각을 적용하고 지명 사이의 점과 간격을 정리했습니다.\n승객 TV에서 경유지를 출발지와 도착지 아래로 나누어 표시합니다. 동양고속 용인→창원은 용인 아래에 (기흥역.신갈), 창원 아래에 (내서.마산)이 표시됩니다.\n정차 후 운행과 전광판 전송을 마치고 승객 TV를 끈 뒤 업데이트해 주세요. 기존 앱은 삭제하지 마세요.",
+  "apkUrl": "https://github.com/NEOGURI-MASTER/nm-bis-updates/releases/download/nmbis3-13/NMBIS3-13-4ca2306ca5e9.apk",
+  "sha256": "4ca2306ca5e9453aec2b8c7b53397a3cfc0df1456864e93ad16602472bb897a5",
   "sizeBytes": 89642060,
   "minSdk": 26
 }
