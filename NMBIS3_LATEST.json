@@ -1,11 +1,11 @@
 {
   "schema": 1,
   "packageName": "kr.co.nugurimotors.nmbis3",
-  "versionCode": 17,
-  "versionName": "NMBIS3 - 3.0.0-DEV17",
-  "releaseNotes": "설정의 ‘기사 화면 색상’에서 G4 슬레이트, D4 새틴 실버, 야간, 자동을 선택할 수 있습니다. 자동은 오전 7시부터 오후 6시 전까지 D4, 나머지 시간에는 야간으로 전환합니다. 기존에 ‘주간’을 선택한 기기는 G4를 유지합니다.\n기사 앱의 밝기와 앱 안내방송 음량은 100%로 고정합니다. 기기 미디어 음량과 음소거, 승객 TV 화면은 그대로입니다. 정차 중 기기와 스피커 음량을 확인해 주세요.\n운행과 전송을 마치고 승객 TV를 끈 뒤 업데이트해 주세요. 기존 앱은 삭제하지 마세요.",
-  "apkUrl": "https://github.com/NEOGURI-MASTER/nm-bis-updates/releases/download/nmbis3-17/NMBIS3-17-9c5682df29c6.apk",
-  "sha256": "9c5682df29c6963d83a49eb9a2633c0cb05df6d074ed0bed730f409bfca39d76",
-  "sizeBytes": 89707596,
+  "versionCode": 18,
+  "versionName": "NMBIS3 - 3.0.0-DEV18",
+  "releaseNotes": "통근·노선에서 광역버스와 경기프리미엄버스를 한 탭으로 합쳤습니다. 전체 목록부터 열리며 즐겨찾기는 왼쪽 메뉴에서 확인할 수 있습니다. 테스트용 노선은 제외했습니다.\n하이닉스 6개, 현대GRC 5개, 기타 통근 7개에서 ‘세부 보완’을 눌러 운행 시간·정류장·안내방송을 기기에 저장하거나 파일로 옮길 수 있습니다. ‘BIS 준비 중’인 항목은 실제 운행과 전광판 전송을 시작하지 않습니다.\n일반운행에서 승객 화면 종류를 누르면 바로 편집할 수 있습니다. 하단 ‘화면 종류’로 돌아갈 수 있습니다.\n운행과 전송을 마치고 승객 TV를 끈 뒤 업데이트해 주세요. 기존 앱은 삭제하지 마세요.",
+  "apkUrl": "https://github.com/NEOGURI-MASTER/nm-bis-updates/releases/download/nmbis3-18/NMBIS3-18-e27cf150953b.apk",
+  "sha256": "e27cf150953b0f2f2594bf0e0830536f853ef96b5bf6d090e7605e34e4c0e1de",
+  "sizeBytes": 89740364,
   "minSdk": 26
 }
