@@ -1,11 +1,11 @@
 {
   "schema": 1,
   "packageName": "kr.co.nugurimotors.nmbis3",
-  "versionCode": 18,
-  "versionName": "NMBIS3 - 3.0.0-DEV18",
-  "releaseNotes": "통근·노선에서 광역버스와 경기프리미엄버스를 한 탭으로 합쳤습니다. 전체 목록부터 열리며 즐겨찾기는 왼쪽 메뉴에서 확인할 수 있습니다. 테스트용 노선은 제외했습니다.\n하이닉스 6개, 현대GRC 5개, 기타 통근 7개에서 ‘세부 보완’을 눌러 운행 시간·정류장·안내방송을 기기에 저장하거나 파일로 옮길 수 있습니다. ‘BIS 준비 중’인 항목은 실제 운행과 전광판 전송을 시작하지 않습니다.\n일반운행에서 승객 화면 종류를 누르면 바로 편집할 수 있습니다. 하단 ‘화면 종류’로 돌아갈 수 있습니다.\n운행과 전송을 마치고 승객 TV를 끈 뒤 업데이트해 주세요. 기존 앱은 삭제하지 마세요.",
-  "apkUrl": "https://github.com/NEOGURI-MASTER/nm-bis-updates/releases/download/nmbis3-18/NMBIS3-18-e27cf150953b.apk",
-  "sha256": "e27cf150953b0f2f2594bf0e0830536f853ef96b5bf6d090e7605e34e4c0e1de",
-  "sizeBytes": 89740364,
+  "versionCode": 19,
+  "versionName": "NMBIS3 - 3.0.0-DEV19",
+  "releaseNotes": "통근·노선의 광역·프리미엄 목록에 방향별 즐겨찾기 별표를 추가했습니다. 별표를 눌러도 노선이 선택되거나 전광판이 전송되지 않습니다.\n휴대폰에서 첫 출발지로 이동할 때와 운행 중 상단의 ‘NAVI 끄기’로 지도 안내를 끌 수 있습니다. 운행 중인 BIS 안내방송은 계속됩니다.\n기사 앱에서 통근 노선 세부 보완과 파일 불러오기·저장을 제거했습니다. 미확정 노선은 ‘BIS 준비 중’으로 표시합니다.\n운행과 전송을 마치고 승객 TV를 끈 뒤 업데이트해 주세요. 기존 앱은 삭제하지 마세요.",
+  "apkUrl": "https://github.com/NEOGURI-MASTER/nm-bis-updates/releases/download/nmbis3-19/NMBIS3-19-e085e6e065cb.apk",
+  "sha256": "e085e6e065cbb2954f9ccde218f955d4e8cf34882f8995c97d03ce237d946c23",
+  "sizeBytes": 89707596,
   "minSdk": 26
 }
