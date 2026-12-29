@@ -1,11 +1,11 @@
 {
   "schema": 1,
   "packageName": "kr.co.nugurimotors.nmbis3",
-  "versionCode": 19,
-  "versionName": "NMBIS3 - 3.0.0-DEV19",
-  "releaseNotes": "통근·노선의 광역·프리미엄 목록에 방향별 즐겨찾기 별표를 추가했습니다. 별표를 눌러도 노선이 선택되거나 전광판이 전송되지 않습니다.\n휴대폰에서 첫 출발지로 이동할 때와 운행 중 상단의 ‘NAVI 끄기’로 지도 안내를 끌 수 있습니다. 운행 중인 BIS 안내방송은 계속됩니다.\n기사 앱에서 통근 노선 세부 보완과 파일 불러오기·저장을 제거했습니다. 미확정 노선은 ‘BIS 준비 중’으로 표시합니다.\n운행과 전송을 마치고 승객 TV를 끈 뒤 업데이트해 주세요. 기존 앱은 삭제하지 마세요.",
-  "apkUrl": "https://github.com/NEOGURI-MASTER/nm-bis-updates/releases/download/nmbis3-19/NMBIS3-19-e085e6e065cb.apk",
-  "sha256": "e085e6e065cbb2954f9ccde218f955d4e8cf34882f8995c97d03ce237d946c23",
-  "sizeBytes": 89707596,
+  "versionCode": 20,
+  "versionName": "NMBIS3 - 3.0.0-DEV20",
+  "releaseNotes": "동희정공 아산 통근버스 전광판에 두 노선의 전용 도안을 적용했습니다.\nGM-3001 안양/향남과 GM-3002 수원통합을 선택하면 전면에는 동희 로고와 회사명, 하단에는 노선명이 표시됩니다. 측면에는 회사명과 노선명이 한 줄로 표시됩니다.\n운행과 전송을 마치고 승객 TV를 끈 뒤 업데이트해 주세요. 기존 앱은 삭제하지 마세요.",
+  "apkUrl": "https://github.com/NEOGURI-MASTER/nm-bis-updates/releases/download/nmbis3-20/NMBIS3-20-af8b61b558eb.apk",
+  "sha256": "af8b61b558eb08ef7df676c54fe24d0c8da9d0d20feb5933ff50a1da92a1bec2",
+  "sizeBytes": 89716124,
   "minSdk": 26
 }
