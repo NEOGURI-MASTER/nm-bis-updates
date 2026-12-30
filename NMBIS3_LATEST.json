@@ -1,11 +1,11 @@
 {
   "schema": 1,
   "packageName": "kr.co.nugurimotors.nmbis3",
-  "versionCode": 21,
-  "versionName": "NMBIS3 - 3.0.0-DEV21",
-  "releaseNotes": "운행 시작 전에 일반 운행과 NAVI 운행을 큰 체크와 ‘선택됨’ 표시로 구분합니다. 오프라인에서는 일반 운행만 사용할 수 있습니다.\n주간·야간 운전석의 버튼과 상태 표시를 정리하고, 휴대폰 즐겨찾기에 광역·경기프리미엄 노선 방향을 표시합니다.\n전광판 전송 상태와 실패한 장치를 구분하고 TV 연결 상태에 따라 필요한 버튼을 강조합니다.\n운행과 전송을 마치고 승객 TV를 끈 뒤 업데이트해 주세요. 기존 앱은 삭제하지 마세요.",
-  "apkUrl": "https://github.com/NEOGURI-MASTER/nm-bis-updates/releases/download/nmbis3-21/NMBIS3-21-389481c12403.apk",
-  "sha256": "389481c12403c673938be41406ae18e2740c99b3e720a465344b69d7b834f568",
+  "versionCode": 22,
+  "versionName": "NMBIS3 - 3.0.0-DEV22",
+  "releaseNotes": "고속·시외는 노선과 출발시간을 확정하면 운행 시작 전에도 전광판과 승객 TV에 노선 정보를 표시합니다. 출발시간을 다시 확정하면 양쪽에 반영합니다.\n운행 시작 전에는 GPS 운행과 자동 안내방송이 시작되지 않습니다. 다른 노선이나 차량으로 바꿀 때 이전 고속·시외 대기 화면을 정리합니다.\n통근·노선 검색 중 태블릿 화면 높이가 바뀌어도 입력창이 유지되도록 수정했습니다.\n삼성 출근 전면·측면 전광판에 NM-LED 사업장별 색상과 분할 표시를 적용하고, 퇴근 노선명과 번호를 함께 대조합니다.\n운행과 전송을 마치고 승객 TV를 끈 뒤 업데이트해 주세요. 기존 앱은 삭제하지 마세요.",
+  "apkUrl": "https://github.com/NEOGURI-MASTER/nm-bis-updates/releases/download/nmbis3-22/NMBIS3-22-0bda28611484.apk",
+  "sha256": "0bda28611484930f0ad363a3d0615262487d738671b181999a61a799ed250d01",
   "sizeBytes": 89748892,
   "minSdk": 26
 }
