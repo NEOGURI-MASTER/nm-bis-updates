@@ -1,11 +1,11 @@
 {
   "schema": 1,
   "packageName": "kr.co.nugurimotors.nmbis3",
-  "versionCode": 22,
-  "versionName": "NMBIS3 - 3.0.0-DEV22",
-  "releaseNotes": "고속·시외는 노선과 출발시간을 확정하면 운행 시작 전에도 전광판과 승객 TV에 노선 정보를 표시합니다. 출발시간을 다시 확정하면 양쪽에 반영합니다.\n운행 시작 전에는 GPS 운행과 자동 안내방송이 시작되지 않습니다. 다른 노선이나 차량으로 바꿀 때 이전 고속·시외 대기 화면을 정리합니다.\n통근·노선 검색 중 태블릿 화면 높이가 바뀌어도 입력창이 유지되도록 수정했습니다.\n삼성 출근 전면·측면 전광판에 NM-LED 사업장별 색상과 분할 표시를 적용하고, 퇴근 노선명과 번호를 함께 대조합니다.\n운행과 전송을 마치고 승객 TV를 끈 뒤 업데이트해 주세요. 기존 앱은 삭제하지 마세요.",
-  "apkUrl": "https://github.com/NEOGURI-MASTER/nm-bis-updates/releases/download/nmbis3-22/NMBIS3-22-0bda28611484.apk",
-  "sha256": "0bda28611484930f0ad363a3d0615262487d738671b181999a61a799ed250d01",
+  "versionCode": 23,
+  "versionName": "NMBIS3 - 3.0.0-DEV23",
+  "releaseNotes": "운전석 화면의 밝기 100% 고정을 해제했습니다. 태블릿이나 휴대폰의 빠른 설정에서 밝기를 조절할 수 있습니다.\n승객 TV와 전광판 밝기에는 영향을 주지 않습니다. 앱 안내방송 음량은 100%로 유지됩니다.\n운행과 전송을 마치고 승객 TV를 끈 뒤 업데이트해 주세요. 기존 앱은 삭제하지 마세요.",
+  "apkUrl": "https://github.com/NEOGURI-MASTER/nm-bis-updates/releases/download/nmbis3-23/NMBIS3-23-f23b19df718f.apk",
+  "sha256": "f23b19df718f077f40278c1a3656a1a85d2f812e22f4058eeaa99489d6dfa82d",
   "sizeBytes": 89748892,
   "minSdk": 26
 }
