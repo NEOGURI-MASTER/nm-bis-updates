@@ -1,11 +1,11 @@
 {
   "schema": 1,
   "packageName": "kr.co.nugurimotors.nmbis3",
-  "versionCode": 24,
-  "versionName": "NMBIS3 - 3.0.0-DEV24",
-  "releaseNotes": "한국어 안내 음성을 미리 준비하고, 준비에 실패하면 다른 설치된 음성 엔진을 포함해 최대 3회 시도합니다.\n음성이 나오지 않으면 운행 종료 후 설정 → 방송·화면 → 한국어 안내 음성에서 ‘음성 엔진 복구’를 누르세요. ‘준비 완료’가 뜨면 ‘방송 테스트’로 차량 스피커를 확인하세요.\n한국어 음성 데이터가 없으면 기기 설정에서 설치한 뒤 다시 복구하세요.\n운행과 전광판 전송을 마치고 승객 TV를 끈 뒤 업데이트해 주세요. 기존 앱은 삭제하지 마세요.",
-  "apkUrl": "https://github.com/NEOGURI-MASTER/nm-bis-updates/releases/download/nmbis3-24/NMBIS3-24-1bab07cb2913.apk",
-  "sha256": "1bab07cb291308da3db2f01cc7a7a60385eac14caea9f9d626a9b387e7f005bc",
-  "sizeBytes": 89765276,
+  "versionCode": 25,
+  "versionName": "NMBIS3 - 3.0.0-DEV25",
+  "releaseNotes": "휴대폰에 한국어 음성이 없거나 준비에 실패하면 NMBIS3가 앱에 포함된 한국어 음성으로 자동 전환합니다. 별도 설치나 다운로드가 필요하지 않습니다.\n기기 음성이 정상이면 기존 목소리를 유지합니다. 내장 음성 사용 여부는 설정 → 방송·화면 → 한국어 안내 음성에서 확인할 수 있습니다.\n정차 후 운행과 전광판 전송을 마치고 승객 TV를 끈 뒤 기존 앱을 삭제하지 않고 업데이트하세요. 운행 전에 방송 테스트로 차량 스피커를 확인해 주세요.",
+  "apkUrl": "https://github.com/NEOGURI-MASTER/nm-bis-updates/releases/download/nmbis3-25/NMBIS3-25-1b080cfae34b.apk",
+  "sha256": "1b080cfae34bf3fa5e68aca781868cb94ad38440f857bf21ffeafb19f2fcf210",
+  "sizeBytes": 134634232,
   "minSdk": 26
 }
